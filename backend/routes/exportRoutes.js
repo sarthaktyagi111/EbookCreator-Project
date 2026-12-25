@@ -1,24 +1,20 @@
-require("dotenv").config();
+// Import Express to create routes for exporting books
 const express = require("express");
-const cors = require("cors");
-const path = require("path");
-const connectDB = require("./config/db");
+const router = express.Router();
 
-const app = express();
+// Import controller functions responsible for generating PDF and DOCX files
+const { exportAsPDF, exportAsDocument } = require("../controllers/exportController");
 
-// Middleware to handle CORS
-app.use(
-  cors({
-    origin: "*",
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-  })
-);
+// Import authentication middleware to ensure only logged-in users can export books
+const { protect } = require("../middlewares/authMiddleware");
 
-// Connect Database
-connectDB();
+// Route to download a book in PDF format
+// protect checks whether the user is logged in before calling the controller
+router.get("/:id/pdf", protect, exportAsPDF);
 
-// Middleware
-app.use(express.json());
+// Route to download a book in DOCX (Word document) format
+// protect ensures that only authenticated users can access this route
+router.get("/:id/doc", protect, exportAsDocument);
 
-// Static fol
+// Export the router so it can be used in the main Express application
+module.exports = router;
