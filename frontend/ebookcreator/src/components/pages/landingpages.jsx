@@ -1,8 +1,10 @@
-import React from 'react'
+import Navbar from "../layout/Navbar";
 
 export const landingpages = () => {
   return (
-    <div>landingpages</div>
-  )
+    <main className="min-h-screen bg-[#fcfbfc]">
+      <Navbar />
+    </main>
+  );
 }
 
