@@ -3,7 +3,7 @@ const router = express.Router();
 const {
   generateOutline,
   generateChapterContent,
-} = require("../controllers/aiController");
+} = require("../controller/aiController");
 const { protect } = require("../middlewares/authMiddleware");
 
 // Apply protect middleware to all routes

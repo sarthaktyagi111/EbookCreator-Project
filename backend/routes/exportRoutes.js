@@ -3,7 +3,7 @@ const express = require("express");
 const router = express.Router();
 
 // Import controller functions responsible for generating PDF and DOCX files
-const { exportAsPDF, exportAsDocument } = require("../controllers/exportController");
+const { exportAsPDF, exportAsDocument } = require("../controller/exportController");
 
 // Import authentication middleware to ensure only logged-in users can export books
 const { protect } = require("../middlewares/authMiddleware");

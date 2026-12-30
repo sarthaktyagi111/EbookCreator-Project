@@ -11,7 +11,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
 
 // ProfileDropdown component displays user profile information
-import ProfileDropdown from "./ProfileDropdown";
+import ProfileDropdown from "./ProfileDropDown";
 
 // Import icons from lucide-react
 import { Menu, X, BookOpen, LogOut } from "lucide-react";

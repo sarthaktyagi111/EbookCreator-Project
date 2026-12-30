@@ -6,8 +6,8 @@ const {
   loginUser,
   getProfile,
   updateUserProfile,
-} = require("../controllers/authController");
-const { protect } = require("../middleware/authMiddleware");
+} = require("../controller/authController");
+const { protect } = require("../middlewares/authMiddleware");
 
 router.post("/register", registerUser);
 router.post("/signup", registerUser);

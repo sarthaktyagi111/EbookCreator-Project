@@ -13,7 +13,7 @@ const {
   updateBook,
   deleteBook,
   updateBookCover,
-} = require("../controllers/bookController");
+} = require("../controller/bookController");
 
 // Import protect middleware
 // It checks whether the user is logged in by verifying their JWT token
